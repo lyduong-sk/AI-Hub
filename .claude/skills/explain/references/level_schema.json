@@ -1,0 +1,70 @@
+{
+  "input": {
+    "topic": {
+      "type": "string",
+      "description": "The concept, plan, or change to explain or build",
+      "required": true
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Artifact level on a 0-5 scale. Default 2 for explanation requests; default 4 for plan requests."
+    },
+    "audience": {
+      "type": "string",
+      "enum": ["executive", "general", "reviewer", "implementer", "builder"],
+      "description": "Optional audience hint when level is omitted"
+    },
+    "context": {
+      "type": "string",
+      "description": "Optional project or domain background"
+    },
+    "prior_level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Last level used in conversation; for relative shifts"
+    },
+    "shift": {
+      "type": "string",
+      "enum": ["deeper", "simpler", "reset"],
+      "description": "Relative adjustment from prior_level"
+    },
+    "request_kind": {
+      "type": "string",
+      "enum": ["explain", "plan", "implement"],
+      "description": "Shapes default level: explain→2, plan→4, implement→5"
+    }
+  },
+  "output": {
+    "level": {
+      "type": "integer",
+      "description": "The level used"
+    },
+    "level_name": {
+      "type": "string",
+      "enum": ["Headline", "Executive", "Understand", "Plan Summary", "Plan", "Code"]
+    },
+    "artifact": {
+      "type": "string",
+      "description": "The calibrated artifact text (or short status for level 5 before/after build)"
+    },
+    "navigation_hint": {
+      "type": "string",
+      "description": "Optional suggestion for the next ladder step (levels 0-3)"
+    }
+  },
+  "level_defaults_by_audience": {
+    "executive": 1,
+    "general": 2,
+    "reviewer": 3,
+    "implementer": 4,
+    "builder": 5
+  },
+  "level_defaults_by_request_kind": {
+    "explain": 2,
+    "plan": 4,
+    "implement": 5
+  }
+}

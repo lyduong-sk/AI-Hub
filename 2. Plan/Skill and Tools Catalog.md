@@ -15,7 +15,7 @@ These skills provide the "brains" for common engineering tasks and should be sta
 | `cost_estimation` | **Estimate Session Cost** | ? | **TODO** | Calculates token consumption for the session. | When tracking the economic impact of agent usage. |
 | `agent_security` | **Agent Security Scan** | ? | **TODO** | Scans context for PII, prompt injections, and vulnerabilities. | Before every high-risk output or external API call. |
 | `impact_analysis` | **Map Code Impact** | ? | **TODO** | Correlates code diffs against requirement documents. | To detect regressions or missing business logic in PRs. |
-| `level_explanation` | **Explain at Calibrated Depth** | ? | **Draft** | Explains concepts at 1–5 depth levels (headline → deep dive). | When user requests "explain at 2/5", "go deeper", "ELI5", or audience-specific explanations. |
+| `explain` | **Explain (Artifact Ladder)** | ? | **Draft** | Delivers Headline → Executive → Understand → Plan Summary → Plan → Code (0/5–5/5). Default explain = 2/5; 5/5 means implement. | When user says "explain at 2/5", "3/5", "full plan", "implement", "I don't understand", or "go deeper". |
 
 ---
 
